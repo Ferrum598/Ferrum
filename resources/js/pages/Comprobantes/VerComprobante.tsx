@@ -5,6 +5,9 @@ import { Head, Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 
+const formatoMonto = (valor: number | string) =>
+    Number(valor).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 const leerXsrf = () => {
     const m = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
     return m ? decodeURIComponent(m[1]) : '';
@@ -119,15 +122,15 @@ export default function VerComprobante({ comprobante }: { comprobante: Comproban
                                         </td>
 
                                         <td className="p-1 text-right whitespace-nowrap">
-                                            Q{Number(d.precio_unitario).toFixed(2)}
+                                            Q{formatoMonto(d.precio_unitario)}
                                         </td>
 
                                         <td className="p-1 text-right font-semibold break-words">
-                                            Q{Number(d.subtotal).toFixed(2)}
+                                            Q{formatoMonto(d.subtotal)}
 
                                             {d.descuento_porcentaje > 0 && (
                                                 <div className="text-[9px] font-normal text-emerald-700 print:text-black break-words">
-                                                    Desc. {d.descuento_porcentaje}% (-Q{Number(d.descuento_monto).toFixed(2)})
+                                                    Desc. {d.descuento_porcentaje}% (-Q{formatoMonto(d.descuento_monto)})
                                                 </div>
                                             )}
                                         </td>
@@ -138,20 +141,20 @@ export default function VerComprobante({ comprobante }: { comprobante: Comproban
                         <div className="flex justify-end">
                             <div className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-2 py-2 text-sm font-extrabold shadow print:bg-none print:text-black print:border-2 print:border-black print:shadow-none">
                                 <p className="flex items-center gap-2"><b className="text-slate-500">Forma de Pago:</b> <BadgeTipoPago tipo={comprobante.tipo_pago} /></p>
-                                Total: Q{Number(comprobante.total).toFixed(2)}
+                                Total: Q{formatoMonto(comprobante.total)}
                             </div>
                         </div>
                         {comprobante.tipo_pago === 'contado' && comprobante.monto_recibido !== null && comprobante.cambio !== null && (
                             <div className="ml-auto w-full max-w-xs space-y-1 text-right text-xs print:max-w-none">
-                                <p>Recibido: Q{Number(comprobante.monto_recibido).toFixed(2)}</p>
-                                <p className="font-bold">Cambio: Q{Number(comprobante.cambio).toFixed(2)}</p>
+                                <p>Recibido: Q{formatoMonto(comprobante.monto_recibido)}</p>
+                                <p className="font-bold">Cambio: Q{formatoMonto(comprobante.cambio)}</p>
                             </div>
                         )}
 
                         {comprobante.credito && (
                             <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm space-y-1 text-amber-900">
                                 <p><b>Fecha de vencimiento:</b> {comprobante.credito.fecha_vencimiento}</p>
-                                <p><b>Saldo pendiente:</b> Q{Number(comprobante.credito.saldo_pendiente).toFixed(2)}</p>
+                                <p><b>Saldo pendiente:</b> Q{formatoMonto(comprobante.credito.saldo_pendiente)}</p>
                             </div>
                         )}
 

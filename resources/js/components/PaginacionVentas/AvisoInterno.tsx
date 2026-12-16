@@ -12,6 +12,6 @@ export function BadgeTipoPago({ tipo }: { tipo: 'contado' | 'credito' }) {
     return tipo === 'credito' ? (
         <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-semibold">🕒 Crédito</span>
     ) : (
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-semibold">💵 Contado</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-semibold">💵 Efectivo</span>
     );
 }
